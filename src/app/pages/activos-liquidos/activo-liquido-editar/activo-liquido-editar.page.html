@@ -1,0 +1,206 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/activo-liquido" text="Regresar" mode="ios" color="light">
+      </ion-back-button>
+    </ion-buttons>
+
+    <ion-title color="light">Activo Liquido</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- CARD NUMERO 1 -->
+
+  <div class="page mt2">
+
+    <ion-item>
+      <ion-card-title color="primary">Disponible</ion-card-title>
+      <ion-label position="floating">Caja</ion-label>
+      <ion-input type="number" placeholder="0" (ionChange)="changedDisponible()" [(ngModel)]="formActivoLiquido.caja"
+        required>
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Bancos entidades financieras</ion-label>
+      <ion-input type="number" placeholder="0" (ionChange)="changedDisponible()"
+        [(ngModel)]="formActivoLiquido.bancoEntidades" required>
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Equivalente efectivo</ion-label>
+      <ion-input type="number" (ionChange)="changedDisponible()" [(ngModel)]="formActivoLiquido.equivalenteEfevtivo">
+      </ion-input>
+    </ion-item>
+
+    <div class="mt1" *ngFor="let l of listadoActivoLiquido" class="ion-padding">
+      <p>Saldo: <b>{{ l.saldoLiquido }}</b></p>
+      <p>Total: <b>{{ l.totalLiquido }}</b></p>
+      <p>Estrés: <b>{{ l.estres }}</b></p>
+    </div>
+
+    <div class="mt1">
+      <ion-button (click)="guardarFormActivoLiquido()" fill="outline" shape="round" expand="block">
+        <ion-icon slot="icon-only" name="add"></ion-icon>
+        Agregar información
+      </ion-button>
+    </div>
+
+  </div>
+  <br>
+  <br>
+  <br>
+
+  <!-- CARD NUMERO DOS -->
+  <div class="page mt">
+
+    <ion-item>
+      <ion-card-title color="primary">Inversiones</ion-card-title>
+      
+      <ion-label position="floating">Negociables en títulos de deuda</ion-label>
+      <ion-input type="number" placeholder="0" (ionChange)="changedInversiones()"
+        [(ngModel)]="formInverLiquido.negociables" required>
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Para la venta en títulos de deuda</ion-label>
+      <ion-input type="number" placeholder="0" (ionChange)="changedInversiones()"
+        [(ngModel)]="formInverLiquido.disponiblesventa" required>
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Abiertos sin pacto de permanencia</ion-label>
+      <ion-input type="number" (ionChange)="changedInversiones()"
+        [(ngModel)]="formInverLiquido.colecctivasinpermanencia">
+      </ion-input>
+    </ion-item>
+
+
+
+
+    <div class="mt1" *ngFor="let l of listadoActivoLiquido" class="ion-padding">
+      <p>Saldo: <b>{{ l.saldoInversiones }}</b></p>
+      <p>Total: <b>{{ l.totalInversiones }}</b></p>
+      <p>Estrés: <b>{{ l.estres }}</b></p>
+    </div>
+
+    <!-- <p>Saldo: {{ formActivoLiquido.caja + formActivoLiquido.bancoEntidades + formActivoLiquido.equivalenteEfevtivo }}</p>
+    <p>Total: {{ formActivoLiquido.caja + formActivoLiquido.bancoEntidades + formActivoLiquido.equivalenteEfevtivo }}</p>
+    <p>Estrés: {{ formActivoLiquido.caja + formActivoLiquido.bancoEntidades + formActivoLiquido.equivalenteEfevtivo }}</p> -->
+
+    <div class="mt">
+      <ion-button (click)="guardarFormInversionesLiquido()" fill="outline" shape="round" expand="block">
+        <ion-icon slot="icon-only" name="add"></ion-icon>
+        Agregar información
+      </ion-button>
+    </div>
+  </div>
+
+  <br>
+  
+
+   <!-- CARD NUMERO 3 -->
+
+   <div class="page mt3">
+
+    <ion-item>
+      <ion-card-title color="primary">Fondo de liquídez</ion-card-title>
+      <ion-label position="floating">Cuentas corrientes</ion-label>
+      <ion-input type="number" placeholder="0" (ionChange)="changedDisponible()" [(ngModel)]="formFondosLiquido.cuentascorrientes"
+        required>
+      </ion-input>
+    </ion-item>
+
+    <!-- <ion-item>
+      <ion-label position="floating">Admin. por sociedades fiduciarias</ion-label>
+      <ion-input type="number" placeholder="0" (ionChange)="changedDisponible()"
+        [(ngModel)]="formActivoLiquido.admfiduciarias" required>
+      </ion-input>
+    </ion-item> -->
+
+    <ion-item>
+      <ion-label position="floating">Cuentas de ahorro</ion-label>
+      <ion-input type="number" (ionChange)="changedDisponible()" [(ngModel)]="formFondosLiquido.cuentasahorro">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Admin. por comisionistas de bolsa</ion-label>
+      <ion-input type="number" (ionChange)="changedDisponible()" [(ngModel)]="formFondosLiquido.admcombolsa">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Certificado de depósito a término</ion-label>
+      <ion-input type="number" (ionChange)="changedDisponible()" [(ngModel)]="formFondosLiquido.depositoat">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Certifcado de ahorro a término</ion-label>
+      <ion-input type="number" (ionChange)="changedDisponible()" [(ngModel)]="formFondosLiquido.ahorroat">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Aceptados por la S.I.F</ion-label>
+      <ion-input type="number" (ionChange)="changedDisponible()" [(ngModel)]="formFondosLiquido.tavaladossif">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">CDAT</ion-label>
+      <ion-input type="number" (ionChange)="changedDisponible()" [(ngModel)]="formFondosLiquido.cdat">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Admin. por sociedades fiduciarias 2</ion-label>
+      <ion-input type="number" (ionChange)="changedDisponible()" [(ngModel)]="formFondosLiquido.admfiduciarias2">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Admin. por sociedades comisionistas2</ion-label>
+      <ion-input type="number" (ionChange)="changedDisponible()" [(ngModel)]="formFondosLiquido.admcombolsa2">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Patrimonio admin. por sociedades fiduciarias</ion-label>
+      <ion-input type="number" (ionChange)="changedDisponible()" [(ngModel)]="formFondosLiquido.admfiduciarias3">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Bonos ordinarios</ion-label>
+      <ion-input type="number" (ionChange)="changedDisponible()" [(ngModel)]="formFondosLiquido.bonosordinarios">
+      </ion-input>
+    </ion-item>
+
+    <div class="mt1" *ngFor="let l of listadoActivoLiquido" class="ion-padding">
+      <p>Saldo: <b>{{ l.saldoFondo }}</b></p>
+      <p>Total: <b>{{ l.totalFondo }}</b></p>
+      <p>Estrés: <b>{{ l.estres }}</b></p>
+    </div>
+
+    <div class="mt1">
+      <ion-button (click)="guardarFormActivoLiquido()" fill="outline" shape="round" expand="block">
+        <ion-icon slot="icon-only" name="add"></ion-icon>
+        Agregar información
+      </ion-button>
+    </div>
+
+  </div>
+  <br>
+  <br>
+  <br>
+
+
+
+</ion-content>

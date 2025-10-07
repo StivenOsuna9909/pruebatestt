@@ -1,0 +1,59 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inicio" text="Regresar" mode="ios">
+      </ion-back-button>
+    </ion-buttons>
+
+    <ion-title color="light">I.Prom. Morosidad</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+
+
+  <div class="page mt2">
+      <ion-card-title class="ion-padding" >Índice promedio de morosidad </ion-card-title>
+
+    <form [formGroup]="formIpromm" (ngSubmit)="guardarIrl()">
+
+      <ion-item>
+        <ion-label position="floating">Saldo capital mora mayor a 30 días</ion-label>
+        <ion-input type="number" [placeholder]="saldo_capital" formControlName="saldo_capital" required></ion-input>
+      </ion-item>
+      <div class="error" *ngIf="formIpromm.get('saldo_capital')?.touched && formIpromm.get('saldo_capital')?.errors?.['required']">
+        Este campo es requerido </div>
+
+      <ion-item class="mt1">
+        <ion-label position="floating">Saldo Total</ion-label>
+        <ion-input type="number" [placeholder]="saldo_Total" formControlName="saldo_Total" required></ion-input>
+      </ion-item>
+      <div class="error" *ngIf="formIpromm.get('saldo_Total')?.touched && formIpromm.get('saldo_Total')?.errors?.['required']">
+        Este campo es requerido </div>
+
+      <ion-item class="mt1">
+        <ion-label position="floating">Sector: Índice Promedio de morosidad</ion-label>
+        <ion-input type="number" [placeholder]="sector" formControlName="sector" required></ion-input>
+      </ion-item>
+      <div class="error" *ngIf="formIpromm.get('sector')?.touched && formIpromm.get('sector')?.errors?.['required']">
+        Este campo es requerido </div>
+
+      <ng-container *ngIf="formIpromm.valid">
+      <ion-button class="mt2" type="submit" expand="block" fill="outline" shape="round">
+        Actualizar información
+      </ion-button>
+      </ng-container>
+
+    </form>
+
+    <!--
+    <div class="mt3">
+      Saldo capital mora mayor a 30 días: {{ saldo_capital + formIrl.value.saldo_capital | json }} <br>
+      Saldo Total: {{ saldo_Total + formIrl.value.saldo_Total | json }} <br>
+      Sector: Índice Promedio de morosidad: {{ sector + formIrl.value.sector | json }} <br>
+    </div>
+    -->
+    
+
+  </div>
+
+</ion-content>

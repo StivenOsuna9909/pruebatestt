@@ -1,0 +1,57 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/irl" text="Regresar" mode="ios">
+      </ion-back-button>
+    </ion-buttons>
+
+    <ion-title color="light">IRL</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+
+
+  <div class="page mt2">
+
+    <ion-title>IRL</ion-title>
+
+    <form [formGroup]="formIrl" (ngSubmit)="guardarIrl()">
+
+      <ion-item>
+        <ion-label position="floating">Valor</ion-label>
+        <ion-input type="number" [placeholder]="valor" formControlName="valor" required></ion-input>
+      </ion-item>
+      <div class="error" *ngIf="formIrl.get('valor')?.touched && formIrl.get('valor')?.errors?.['required']">
+        Este campo es requerido </div>
+
+      <ion-item class="mt1">
+        <ion-label position="floating">Subtotal</ion-label>
+        <ion-input type="number" [placeholder]="subTotal" formControlName="subTotal" required></ion-input>
+      </ion-item>
+      <div class="error" *ngIf="formIrl.get('subTotal')?.touched && formIrl.get('subTotal')?.errors?.['required']">
+        Este campo es requerido </div>
+
+      <ion-item class="mt1">
+        <ion-label position="floating">Total</ion-label>
+        <ion-input type="number" [placeholder]="total" formControlName="total" required></ion-input>
+      </ion-item>
+      <div class="error" *ngIf="formIrl.get('total')?.touched && formIrl.get('total')?.errors?.['required']">
+        Este campo es requerido </div>
+
+      <ng-container *ngIf="formIrl.valid">
+      <ion-button class="mt2" type="submit" expand="block" fill="outline" shape="round">
+        Actualizar información
+      </ion-button>
+      </ng-container>
+
+    </form>
+
+    <div class="mt3">
+      valor: {{ valor + formIrl.value.valor | json }} <br>
+      subTotal: {{ subTotal + formIrl.value.subTotal | json }} <br>
+      total: {{ total + formIrl.value.total | json }} <br>
+    </div>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,15 @@
+<ion-header>
+  <ion-toolbar color="secondary" >
+    <ion-title >Inicio</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-item *ngFor="let c of componentes" 
+        [routerLink]="c.redirecTo"
+          detail="true" >
+    <ion-icon [name]="c.icon" slot="start" class="ion-padding color" color="primary" ></ion-icon>
+    {{ c.name }}
+  </ion-item>
+
+</ion-content>

@@ -1,0 +1,79 @@
+<app-header titulo="Activos Líquidos" defaultHref="/"></app-header>
+
+<ion-content class="ion-padding">
+
+
+  <div class="page mt">
+      <ion-card-header>
+        <ion-card-title class="ion-padding" color="secondary" >Disponible</ion-card-title>
+      </ion-card-header>
+      <ion-card-content *ngFor="let l of listadoActivoLiquido">
+        <p>Caja: <b>{{ l.caja }}</b> </p>
+        <p>BancoEntidades: <b>{{ l.bancoEntidades }}</b> </p>
+        <p>EquivalenteEfevtivo: <b>{{ l.equivalenteEfevtivo }}</b> </p>
+        <p>TotalLiquido: <b>{{ l.totalLiquido }}</b> </p>
+        <p>SaldoLiquido: <b>{{ l.saldoLiquido }}</b> </p>
+        <p>Estres: <b>{{ l.estres }}</b> </p>
+      </ion-card-content>
+
+  <ion-button class="mt1" (click)="nexPage()" expand="block" fill="outline" shape="round" >
+    <ion-icon size="large" name="create-outline" ></ion-icon>
+    editar información
+  </ion-button>
+  </div>
+  
+  <div class="page mt3">
+      <ion-card-header>
+        <ion-card-title class="ion-padding" color="secondary" >Inversiones</ion-card-title>
+      </ion-card-header>
+      <ion-card-content *ngFor="let l of listadoInverLiquido" >
+        <p>Negociables en títulos de deuda: <b></b> {{ l.negociables }} </p>
+        <p>Para la venta en títulos de deuda: <b>{{ l.disponiblesventa }}</b> </p>
+        <p>Colectiva abiertos sin pacto de permanencia: <b>{{ l.colecctivasinpermanencia }}</b> </p>
+        <p>TotalInversiones: <b>{{ l.totalInversiones }}</b> </p>
+        <p>SaldoInversiones: <b>{{ l.saldoInversiones }}</b> </p>
+        <p>Estres: <b>{{ l.estres }}</b> </p>
+      </ion-card-content>
+
+  <ion-button (click)="nexPage()" expand="block" fill="outline" shape="round">
+    <ion-icon size="large" name="create-outline"></ion-icon> 
+    editar información
+  </ion-button>
+  </div>
+
+  <br>
+  <br>
+  <br>
+
+
+  <div class="page mt">
+      <ion-card-header>
+        <ion-card-title class="ion-padding" color="secondary" >Fondo de Liquidez</ion-card-title>
+      </ion-card-header>
+      <ion-card-content *ngFor="let l of listadoFondosLiquido" >
+        <p>Cuentas corrientes: <b>{{l.cuentascorrientes}}</b> </p>
+        <p>Admin. Por sociedades fiduciarias: <b>{{l.admfiduciarias}}</b> </p>
+        <p>Cuentas de ahorro: <b>{{l.cuentasahorro}}</b> </p>
+        <p>Admin. Por sociedades comisionistas: <b>{{l.admcombolsa}}</b> </p>
+        <p>C. de depósito a término: <b>{{l.depositoat}}</b> </p>
+        <p>Aceptados por la S.I.F: <b>{{l.tavaladossif}}</b> </p>
+        <p>CDAT: <b>{{l.cdat}}</b> </p>
+        <p>Admin. Por sociedades fiduciarias2: <b>{{l.admfiduciarias2}}</b> </p>
+        <p>Admin. Por sociedades comisionistas2: <b>{{l.admcombolsa2}}</b> </p>
+        <p>Patrimonio admin. por sociedades fiduciarias: <b>{{l.admfiduciarias3}}</b> </p>
+        <p>Bonos ordinarios: <b>{{l.bonosordinarios}}</b> </p>
+        <p>Total: <b>{{l.totalFondo}}</b> </p>
+        <p>Saldo: <b>{{l.saldoFondo}}</b> </p>
+        <p>Estres: <b>{{l.estres}}</b> </p>
+      </ion-card-content>
+
+  <ion-button (click)="nexPage()" expand="block" fill="outline" shape="round">
+    editar información
+  </ion-button>
+  </div>
+  <br>
+  <br>
+  <br>
+
+
+</ion-content>

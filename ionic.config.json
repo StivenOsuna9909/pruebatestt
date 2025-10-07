@@ -1,0 +1,7 @@
+{
+  "name": "appFinanzas",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular"
+}

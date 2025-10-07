@@ -1,0 +1,65 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "~@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "~@ionic/angular/css/normalize.css";
+@import "~@ionic/angular/css/structure.css";
+@import "~@ionic/angular/css/typography.css";
+@import '~@ionic/angular/css/display.css';
+
+/* Optional CSS utils that can be commented out */
+@import "~@ionic/angular/css/padding.css";
+@import "~@ionic/angular/css/float-elements.css";
+@import "~@ionic/angular/css/text-alignment.css";
+@import "~@ionic/angular/css/text-transformation.css";
+@import "~@ionic/angular/css/flex-utils.css";
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+.mt1{margin-top: 1rem !important;}
+.mt2{margin-top: 2rem !important;}
+.mt3{margin-top: 3rem !important;}
+.mb{margin-top: 1rem;}
+// p{padding: .3rem;}
+
+.page{width:100%;height:auto;
+  max-width: 500px;
+  margin: 0 auto;
+  padding:2rem 1rem;
+  box-shadow:0 0 8px 3px rgba(0,0,0,.1);
+  overflow: hidden;
+  border-radius: .3rem;
+}
+
+ion-title{text-align: center;}
+
+.flex{display: flex;}
+.flexColumn{display: flex;
+  flex-direction: column;
+}
+.total{width:100%;height:auto;
+  display:flex;
+  justify-content:end;
+  flex-direction: column;
+  padding:.5rem;
+  p{color: #696767;font-size: 14px;
+    text-align: right;
+  }
+}
+
+.error{width:100%;height:auto;
+  background: rgb(211, 3, 3);
+  color: #fff;  
+  padding: 1rem;
+}
